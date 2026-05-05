@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spice Delight | Delicious Food Delivered</title>
+    <!-- Use Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <h1 class="logo">Spice <span>Delight</span></h1>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+                <div class="cart-icon" id="cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-count">0</span>
+                </div>
+                <div class="user-icon" id="user-btn">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="menu-toggle" id="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Delicious Food Delivered <br>To Your Doorstep</h1>
+            <p>Experience the finest culinary delights without leaving your home. Fresh ingredients, masterful recipes.</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn btn-primary">Order Now</a>
+                <a href="#about" class="btn btn-secondary">View Menu</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bonus Section -->
+    <section class="direct-order-banner">
+        <div class="container">
+            <p><i class="fas fa-bullhorn"></i> Save up to 30% commission by ordering directly from us! <span class="badge">Free delivery within 3 km</span></p>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features section">
+        <div class="container">
+            <h2 class="section-title">Why Choose Us</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-shipping-fast"></i></div>
+                    <h3>Fast Delivery</h3>
+                    <p>Hot and fresh food delivered to your door in under 30 minutes.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-leaf"></i></div>
+                    <h3>Fresh Ingredients</h3>
+                    <p>We source only the highest quality, farm-fresh ingredients daily.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-award"></i></div>
+                    <h3>Best Quality</h3>
+                    <p>Award-winning chefs crafting unforgettable flavor experiences.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu section">
+        <div class="container">
+            <h2 class="section-title">Our Menu</h2>
+            <div class="menu-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="starters">Starters</button>
+                <button class="filter-btn" data-filter="main">Main Course</button>
+                <button class="filter-btn" data-filter="desserts">Desserts</button>
+                <button class="filter-btn" data-filter="beverages">Beverages</button>
+            </div>
+            <div class="menu-grid" id="menu-container">
+                <!-- Menu items dynamically injected here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about section">
+        <div class="container about-container">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?q=80&w=2070&auto=format&fit=crop" alt="Restaurant Interior">
+            </div>
+            <div class="about-content">
+                <h2 class="section-title text-left">Our Story</h2>
+                <p>Spice Delight began with a simple vision: to bring the authentic taste of gourmet meals to the comfort of your home. We believe that great food brings people together, and our passionate team works tirelessly to create culinary masterpieces.</p>
+                <p><strong>Our Commitment to Hygiene:</strong> Your health is our priority. We maintain strict sanitization protocols and an open kitchen policy to ensure the highest standards of food safety.</p>
+                <a href="#contact" class="btn btn-outline">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact section">
+        <div class="container">
+            <h2 class="section-title">Get in Touch</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="info-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <h4>Call Us</h4>
+                            <p>+91 98765 43210</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email Us</h4>
+                            <p>hello@spicedelight.in</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Location</h4>
+                            <p>Connaught Place, New Delhi</p>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/919876543210" target="_blank" class="btn whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                    </a>
+                </div>
+                <div class="contact-map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14008.114827184284!2d77.2159556!3d28.6289016!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd37b741d057%3A0xc46188cb2ce25d98!2sConnaught%20Place%2C%20New%20Delhi%2C%20Delhi%20110001!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>Spice <span>Delight</span></h2>
+                    <p>Delicious food, delivered.</p>
+                </div>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Spice Delight. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal Overlay -->
+    <div class="cart-overlay" id="cart-overlay">
+        <div class="cart-modal">
+            <div class="cart-header">
+                <h2>Your Order</h2>
+                <i class="fas fa-times close-cart" id="close-cart"></i>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <!-- Cart items injected here -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cart-total-price">$0.00</span>
+                </div>
+                <button class="btn btn-primary btn-block" id="checkout-btn">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal Overlay -->
+    <div class="checkout-overlay" id="checkout-overlay">
+        <div class="checkout-modal">
+            <div class="checkout-header">
+                <h2>Complete Order</h2>
+                <i class="fas fa-times close-checkout" id="close-checkout"></i>
+            </div>
+            <form id="checkout-form">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" required placeholder="+1 234 567 890">
+                </div>
+                <div class="form-group">
+                    <label for="address">Delivery Address</label>
+                    <textarea id="address" rows="3" required placeholder="123 Street Name, City"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Place Order via WhatsApp</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Auth Modal Overlay -->
+    <div class="auth-overlay" id="auth-overlay">
+        <div class="auth-modal">
+            <div class="auth-header">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="login">Login</button>
+                    <button class="auth-tab" data-tab="signup">Sign Up</button>
+                </div>
+                <i class="fas fa-times close-auth" id="close-auth"></i>
+            </div>
+            
+            <div class="auth-body">
+                <!-- Login Form -->
+                <form id="login-form" class="auth-form active">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" required placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required placeholder="••••••••">
+                    </div>
+                    <p class="auth-error" id="login-error"></p>
+                    <button type="submit" class="btn btn-primary btn-block">Login</button>
+                </form>
+
+                <!-- Signup Form -->
+                <form id="signup-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="signup-name">Full Name</label>
+                        <input type="text" id="signup-name" required placeholder="Rahul Sharma">
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-phone">Phone Number</label>
+                        <input type="tel" id="signup-phone" required placeholder="+91 98765 43210">
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-email">Email</label>
+                        <input type="email" id="signup-email" required placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-password">Password</label>
+                        <input type="password" id="signup-password" required placeholder="••••••••">
+                    </div>
+                    <p class="auth-error" id="signup-error"></p>
+                    <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Profile Overlay -->
+    <div class="profile-overlay" id="profile-overlay">
+        <div class="profile-modal">
+            <div class="profile-header">
+                <h2>My Profile</h2>
+                <i class="fas fa-times close-profile" id="close-profile"></i>
+            </div>
+            
+            <div class="profile-body">
+                <div class="profile-info">
+                    <p id="profile-email" style="color: var(--primary-color); font-weight: bold; margin-bottom: 1rem;">email@example.com</p>
+                    <div class="form-group" style="text-align: left; margin-bottom: 1rem;">
+                        <label>Full Name</label>
+                        <input type="text" id="profile-name" placeholder="Your Name">
+                    </div>
+                    <div class="form-group" style="text-align: left; margin-bottom: 1rem;">
+                        <label>Phone Number</label>
+                        <input type="tel" id="profile-phone" placeholder="+91 98765 43210">
+                    </div>
+                </div>
+                
+                <div class="profile-section">
+                    <div class="form-group" style="text-align: left;">
+                        <label>Delivery Address</label>
+                        <textarea id="profile-address" rows="3" placeholder="Enter your full delivery address..."></textarea>
+                    </div>
+                    <button class="btn btn-primary btn-block" id="save-profile-btn" style="margin-top: 10px;">Save Profile</button>
+                    <div id="profile-saved-msg" style="color: #4caf50; display: none; margin-top: 10px; font-size: 0.9rem; text-align: center;">Profile Saved Successfully!</div>
+                </div>
+                
+                <div class="profile-section">
+                    <h4>Order History</h4>
+                    <div id="order-history-list" class="order-history-list">
+                        <!-- Orders injected here -->
+                    </div>
+                </div>
+                
+                <div class="profile-footer">
+                    <button class="btn btn-danger btn-block" id="logout-btn">Log Out</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Toast -->
+    <div class="toast" id="success-toast">
+        <i class="fas fa-check-circle"></i> <span id="toast-message">Order Placed Successfully! Redirecting...</span>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spice Delight | Admin Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+    <!-- Admin Login -->
+    <div id="admin-login-view" class="admin-view active">
+        <div class="login-card">
+            <h2 class="login-title">Admin Login</h2>
+            <form id="admin-login-form">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="admin-user" placeholder="admin" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="admin-pass" placeholder="1234" required>
+                </div>
+                <p id="admin-login-error" class="error-text"></p>
+                <button type="submit" class="btn btn-primary btn-block">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="admin-dashboard-view" class="admin-view">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Spice <span>Admin</span></h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#" class="sidebar-link active" data-target="dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="#" class="sidebar-link" data-target="manage-menu"><i class="fas fa-utensils"></i> Manage Menu</a></li>
+                <li><a href="#" class="sidebar-link" data-target="orders"><i class="fas fa-shopping-bag"></i> Orders</a></li>
+                <li><a href="#" class="sidebar-link" data-target="customers"><i class="fas fa-users"></i> Customers</a></li>
+                <li style="margin-top: auto;"><a href="#" id="admin-logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section active">
+                <div class="header">
+                    <h1>Dashboard</h1>
+                    <div class="user-info">
+                        <span>Welcome, Admin</span>
+                    </div>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-shopping-bag"></i></div>
+                        <div class="stat-info">
+                            <h3 id="total-orders">0</h3>
+                            <p>Total Orders</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-rupee-sign"></i></div>
+                        <div class="stat-info">
+                            <h3 id="total-revenue">₹0</h3>
+                            <p>Total Revenue</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-utensils"></i></div>
+                        <div class="stat-info">
+                            <h3 id="total-menu-items">0</h3>
+                            <p>Menu Items</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Manage Menu Section -->
+            <section id="manage-menu" class="content-section">
+                <div class="header">
+                    <h1>Manage Menu</h1>
+                    <button class="btn btn-primary" id="add-menu-btn"><i class="fas fa-plus"></i> Add Item</button>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="menu-table-body">
+                            <!-- Menu items injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Orders Section -->
+            <section id="orders" class="content-section">
+                <div class="header">
+                    <h1>Recent Orders</h1>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Date</th>
+                                <th>Customer</th>
+                                <th>Items</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-table-body">
+                            <!-- Orders injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Customers Section -->
+            <section id="customers" class="content-section">
+                <div class="header">
+                    <h1>Registered Customers</h1>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Address</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customers-table-body">
+                            <!-- Customers injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Menu Item Modal -->
+    <div class="modal-overlay" id="menu-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modal-title">Add Menu Item</h2>
+                <i class="fas fa-times close-modal" id="close-menu-modal"></i>
+            </div>
+            <form id="menu-form">
+                <input type="hidden" id="item-id">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="item-name" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="item-category" required>
+                        <option value="starters">Starters</option>
+                        <option value="main">Main Course</option>
+                        <option value="desserts">Desserts</option>
+                        <option value="beverages">Beverages</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Price (₹)</label>
+                    <input type="number" id="item-price" min="0" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>Image URL</label>
+                    <input type="text" id="item-image" required placeholder="https://...">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="item-desc" rows="3" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Save Item</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

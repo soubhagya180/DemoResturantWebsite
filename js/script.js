@@ -78,11 +78,18 @@ function renderMenu(items) {
                     <span class="menu-price">₹${parseFloat(item.price).toFixed(2)}</span>
                 </div>
                 <p class="menu-desc">${item.desc}</p>
-                <button class="add-to-cart" onclick="addToCart(${item.id})">Add to Cart</button>
+                <div class="menu-action-container" id="menu-action-${item.id}">
+                    <button class="add-to-cart" onclick="addToCart(${item.id})">Add to Cart</button>
+                </div>
             </div>
         `;
         menuContainer.appendChild(card);
     });
+    
+    // Update buttons in case items are already in cart
+    if (typeof updateMenuActions === 'function') {
+        updateMenuActions();
+    }
 }
 
 // Initial Render
@@ -179,6 +186,33 @@ function updateCart() {
             cartItemsContainer.appendChild(cartItem);
         });
     }
+    
+    // Update menu buttons
+    if (typeof updateMenuActions === 'function') {
+        updateMenuActions();
+    }
+}
+
+function updateMenuActions() {
+    if (!menuItems) return;
+    menuItems.forEach(item => {
+        const actionContainer = document.getElementById(`menu-action-${item.id}`);
+        if (actionContainer) {
+            const cartItem = cart.find(i => i.id == item.id);
+            const qty = cartItem ? cartItem.quantity : 0;
+            if (qty > 0) {
+                actionContainer.innerHTML = `
+                    <div class="menu-item-qty">
+                        <button class="qty-btn-menu" onclick="changeQuantity(${item.id}, -1)">-</button>
+                        <span class="qty-count-menu">${qty}</span>
+                        <button class="qty-btn-menu" onclick="changeQuantity(${item.id}, 1)">+</button>
+                    </div>
+                `;
+            } else {
+                actionContainer.innerHTML = `<button class="add-to-cart" onclick="addToCart(${item.id})">Add to Cart</button>`;
+            }
+        }
+    });
 }
 
 // Modal Toggles
